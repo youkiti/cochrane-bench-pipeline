@@ -1,0 +1,53 @@
+# --- Secrets ---
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# --- Data (tier separation is enforced here) ---
+# Raw fetches and interim parses are never version-controlled.
+data/raw/
+data/interim/
+# Recall-audit outputs (scripts/audit_task2_recall.py): records.jsonl embeds
+# PubMed abstract text, which is never ours to redistribute.
+data/audit/
+# NC-tier processed data/reports are large generated artifacts; Git is not
+# this repo's distribution channel (that's Zenodo -- see CLAUDE.md's "Release
+# as two separate Zenodo records" decision). Keeping them out of version
+# control also keeps the BY tree from ever being contaminated by NC content.
+data/processed/cc-by-nc/
+# Exception (owner decision, 2026-10-05): baseline score reports are tracked.
+# They hold only PMCIDs and numbers, no review text. Everything else under
+# reports/cc-by-nc/ stays ignored (several of those files quote NC text).
+reports/cc-by-nc/*
+!reports/cc-by-nc/scores_*.json
+# compare-screening-fulltext writes the abstract-only predictions restricted to
+# the OA records next to its report; they embed PubMed abstracts, so never track them.
+reports/**/*.abstract_restricted.jsonl
+
+# The redistributable BY-tier gold *may* be committed deliberately; keep the
+# rest of processed/ ignored by default so nothing leaks in by accident.
+data/processed/cc-by/*
+!data/processed/cc-by/gold/
+data/processed/cc-by/gold/*
+!data/processed/cc-by/gold/.gitkeep
+data/chen
+# Zenodo release bundles (export-release). Its default output is
+# <data_root>/release, i.e. the repo root's release/ when COCHRANE_BENCH_DATA_ROOT
+# is unset; the cc-by-nc bundle holds NC review text, so neither place is tracked.
+/release/
+data/release/
+# Baseline-harness working files and system predictions: generated artifacts
+# (prompt payloads embed review full text; predictions are per-system output).
+data/baseline/
+data/predictions/

@@ -1,0 +1,121 @@
+--------------------------------------------------------
+JrId: 20773
+JournalTitle: The international journal of tuberculosis and lung disease : the official journal of the International Union against Tuberculosis and Lung Disease
+MedAbbr: Int J Tuberc Lung Dis
+ISSN (Print): 1027-3719
+ISSN (Online): 1815-7920
+IsoAbbr: Int J Tuberc Lung Dis
+NlmId: 9706389
+--------------------------------------------------------
+JrId: 21797
+JournalTitle: Nicotine & tobacco research : official journal of the Society for Research on Nicotine and Tobacco
+MedAbbr: Nicotine Tob Res
+ISSN (Print): 1462-2203
+ISSN (Online): 1469-994X
+IsoAbbr: Nicotine Tob Res
+NlmId: 9815751
+--------------------------------------------------------
+JrId: 29848
+JournalTitle: The journal of maternal-fetal & neonatal medicine : the official journal of the European Association of Perinatal Medicine, the Federation of Asia and Oceania Perinatal Societies, the International Society of Perinatal Obstetricians
+MedAbbr: J Matern Fetal Neonatal Med
+ISSN (Print): 1476-7058
+ISSN (Online): 1476-4954
+IsoAbbr: J Matern Fetal Neonatal Med
+NlmId: 101136916
+--------------------------------------------------------
+JrId: 90001
+JournalTitle: Journal of ambiguous studies
+MedAbbr: J Ambig Stud A
+ISSN (Print):
+ISSN (Online):
+IsoAbbr: J Ambig Stud A
+NlmId: 90000001
+--------------------------------------------------------
+JrId: 90002
+JournalTitle: The journal of ambiguous studies : official journal of the fictitious society for ambiguity
+MedAbbr: J Ambig Stud B
+ISSN (Print):
+ISSN (Online):
+IsoAbbr: J Ambig Stud B
+NlmId: 90000002
+--------------------------------------------------------
+JrId: 90003
+JournalTitle: Journal of Tests
+MedAbbr: J Test
+ISSN (Print):
+ISSN (Online):
+IsoAbbr: J Test
+NlmId: 90000003
+--------------------------------------------------------
+JrId: 32804
+JournalTitle: Trials
+MedAbbr: Trials
+ISSN (Print):
+ISSN (Online): 1745-6215
+IsoAbbr: Trials
+NlmId: 101263253
+--------------------------------------------------------
+JrId: 2894
+JournalTitle: Zhonghua jie he he hu xi za zhi = Zhonghua jiehe he huxi zazhi = Chinese journal of tuberculosis and respiratory diseases
+MedAbbr: Zhonghua Jie He He Hu Xi Za Zhi
+ISSN (Print): 1001-0939
+ISSN (Online):
+IsoAbbr: Zhonghua Jie He He Hu Xi Za Zhi
+NlmId: 8712226
+--------------------------------------------------------
+JrId: 2655
+JournalTitle: Canadian journal of anaesthesia = Journal canadien d'anesthesie
+MedAbbr: Can J Anaesth
+ISSN (Print): 0832-610X
+ISSN (Online): 1496-8975
+IsoAbbr: Can J Anaesth
+NlmId: 8701709
+--------------------------------------------------------
+JrId: 29856
+JournalTitle: Journal of obstetrics and gynaecology Canada : JOGC = Journal d'obstetrique et gynecologie du Canada : JOGC
+MedAbbr: J Obstet Gynaecol Can
+ISSN (Print): 1701-2163
+ISSN (Online): 2665-9867
+IsoAbbr: J Obstet Gynaecol Can
+NlmId: 101126664
+--------------------------------------------------------
+JrId: 48528
+JournalTitle: Journal of evolution of medical and dental sciences
+MedAbbr: J Evol Med Dent Sci
+ISSN (Print): 2278-4748
+ISSN (Online): 2278-4802
+IsoAbbr: J Evol Med Dent Sci
+NlmId: 101602123
+--------------------------------------------------------
+JrId: 21682
+JournalTitle: BJOG : an international journal of obstetrics and gynaecology
+MedAbbr: BJOG
+ISSN (Print): 1470-0328
+ISSN (Online): 1471-0528
+IsoAbbr: BJOG
+NlmId: 100935741
+--------------------------------------------------------
+JrId: 28356
+JournalTitle: Dissertation abstracts international
+MedAbbr: Diss Abstr Int
+ISSN (Print):
+ISSN (Online):
+IsoAbbr: Diss Abstr Int
+NlmId: 101084247
+--------------------------------------------------------
+JrId: 7802811
+JournalTitle: The Journal of trauma
+MedAbbr: J Trauma
+ISSN (Print): 0022-5282
+ISSN (Online):
+IsoAbbr: J Trauma
+NlmId: 7802811
+--------------------------------------------------------
+JrId: 101270210
+JournalTitle: Evidence-based complementary and alternative medicine : eCAM
+MedAbbr: Evid Based Complement Alternat Med
+ISSN (Print): 1741-427X
+ISSN (Online): 1741-4288
+IsoAbbr: Evid Based Complement Alternat Med
+NlmId: 101270210
+--------------------------------------------------------

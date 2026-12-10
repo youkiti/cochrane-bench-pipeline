@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmc-articleset>
+<article article-type="research-article">
+  <front>
+    <article-meta>
+      <article-id pub-id-type="pmid">34190962</article-id>
+      <article-id pub-id-type="doi">10.1002/14651858.CD015882</article-id>
+      <article-id pub-id-type="pmcid">PMC12994130</article-id>
+      <article-categories>
+        <subj-group subj-group-type="heading">
+          <subject>Intervention Review</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>Brexanolone for postpartum depression</article-title>
+      </title-group>
+      <pub-date pub-type="epub">
+        <year>2026</year>
+        <month>3</month>
+      </pub-date>
+    </article-meta>
+  </front>
+  <body>
+    <sec sec-type="objectives">
+      <title>Objectives</title>
+      <p>To assess the effects of brexanolone for treating postpartum depression.</p>
+    </sec>
+    <sec sec-type="methods">
+      <title>Methods</title>
+      <sec>
+        <title>Criteria for considering studies for this review</title>
+        <sec>
+          <title>Types of studies</title>
+          <p>Randomised controlled trials (RCTs) only.</p>
+        </sec>
+        <sec>
+          <title>Types of participants</title>
+          <p>Adults with a diagnosis of postpartum depression.</p>
+        </sec>
+        <sec>
+          <title>Types of interventions</title>
+          <p>Brexanolone versus placebo or usual care.</p>
+        </sec>
+        <sec>
+          <title>Types of outcome measures</title>
+          <sec>
+            <title>Primary outcomes</title>
+            <p>Depression response at 30 days.</p>
+          </sec>
+          <sec>
+            <title>Secondary outcomes</title>
+            <p>Adverse events.</p>
+          </sec>
+        </sec>
+      </sec>
+      <sec>
+        <title>Search methods for identification of studies</title>
+        <sec>
+          <title>Electronic searches</title>
+          <p>We searched CENTRAL, MEDLINE and Embase from inception.</p>
+        </sec>
+      </sec>
+    </sec>
+
+  </body>
+  <back>
+    <sec sec-type="results">
+      <title>Characteristics of included studies</title>
+      <table-wrap id="tbl1">
+        <caption><title><xref ref-type="ref-list" rid="s1">Deligiannidis 2021</xref></title></caption>
+        <table>
+          <tbody>
+            <tr><td>Methods</td><td>Study design: RCT. Location: USA.</td></tr>
+            <tr><td>Participants</td><td>Inclusion criteria: adults with PPD.</td></tr>
+            <tr><td>Interventions</td><td>Brexanolone infusion vs placebo.</td></tr>
+            <tr><td>Outcomes</td><td>HAM-D at 30 days.</td></tr>
+            <tr><td>Notes</td><td>Funded by manufacturer.</td></tr>
+          </tbody>
+        </table>
+      </table-wrap>
+      <table-wrap id="tbl2">
+        <caption><title><xref ref-type="ref-list" rid="s2">Kanes 2017</xref></title></caption>
+        <table>
+          <tbody>
+            <tr><td>Methods</td><td>Study design: RCT. Location: multi-site.</td></tr>
+            <tr><td>Participants</td><td>Severe postpartum depression.</td></tr>
+            <tr><td>Interventions</td><td>Brexanolone vs placebo.</td></tr>
+            <tr><td>Outcomes</td><td>HAM-D change.</td></tr>
+            <tr><td>Notes</td><td>Pilot trial.</td></tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </sec>
+
+    <sec sec-type="results">
+      <title>Characteristics of excluded studies</title>
+      <table-wrap id="tbl3">
+        <caption><title><xref ref-type="ref-list" rid="s3">Meltzer-Brody 2019</xref></title></caption>
+        <table>
+          <tbody>
+            <tr><td>Reason for exclusion</td><td>Not an RCT.</td></tr>
+          </tbody>
+        </table>
+      </table-wrap>
+    </sec>
+
+    <ref-list id="bbs1">
+      <title>References to studies included in this review</title>
+      <ref-list id="s1">
+        <title>Deligiannidis 2021 {published data only}</title>
+        <ref>
+          <mixed-citation publication-type="journal">
+            Deligiannidis KM, et al. Effect of zuranolone. JAMA Psychiatry 2021.
+            <pub-id pub-id-type="pmid">34190962</pub-id>
+            <pub-id pub-id-type="doi">10.1001/jamapsychiatry.2021.1559</pub-id>
+          </mixed-citation>
+        </ref>
+        <ref>
+          <mixed-citation publication-type="other">
+            Deligiannidis KM. Supplementary report.
+            <pub-id pub-id-type="pmid">34190963</pub-id>
+          </mixed-citation>
+        </ref>
+      </ref-list>
+      <ref-list id="s2">
+        <title>Kanes 2017 {published data only}</title>
+        <ref>
+          <mixed-citation publication-type="journal">
+            Kanes S, et al. Brexanolone trial. Lancet 2017.
+            <pub-id pub-id-type="pmid">28619981</pub-id>
+          </mixed-citation>
+        </ref>
+      </ref-list>
+    </ref-list>
+
+    <ref-list id="bbs2">
+      <title>References to studies excluded from this review</title>
+      <ref-list id="s3">
+        <title>Meltzer-Brody 2019 {published data only}</title>
+        <ref>
+          <mixed-citation publication-type="journal">
+            Meltzer-Brody S, et al. Observational cohort. 2019.
+            <pub-id pub-id-type="pmid">30819558</pub-id>
+          </mixed-citation>
+        </ref>
+      </ref-list>
+    </ref-list>
+
+    <ref-list id="bbs3">
+      <title>Additional references</title>
+      <ref>
+        <mixed-citation>Some background reference.
+          <pub-id pub-id-type="pmid">99999999</pub-id>
+        </mixed-citation>
+      </ref>
+    </ref-list>
+
+    <sec sec-type="appendix">
+      <title>Appendix 1. Search strategies</title>
+      <sec>
+        <title>MEDLINE (Ovid)</title>
+        <p>#1 (Brexanolone or Zulresso or SAGE-547).mp.</p>
+        <p>#2 Allopregnanolone.mp.</p>
+        <p>#3 1 or 2</p>
+      </sec>
+      <sec>
+        <title>Cochrane Central Register (CENTRAL)</title>
+        <p>#1 MeSH descriptor: [Depression, Postpartum]</p>
+        <p>#2 brexanolone</p>
+      </sec>
+    </sec>
+  </back>
+</article>
+</pmc-articleset>

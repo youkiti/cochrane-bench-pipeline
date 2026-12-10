@@ -1,0 +1,159 @@
+<meta charset="utf-8" />
+<title>Cochrane-bench Gold検証</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="/static/style.css" />
+
+<header class="topbar gold-topbar">
+  <div class="topbar-left">
+    <h1>Cochrane-bench Gold検証 <span id="tier-badge" class="chip chip-green-sample"></span></h1>
+    <a href="/adjudication" class="btn btn-outline">PMID判定 &rarr;</a>
+  </div>
+  <div class="topbar-center">
+    <button id="prev-btn" class="btn btn-nav" title="前のレビュー">&larr; 前へ</button>
+    <select id="worklist-select"></select>
+    <button id="next-btn" class="btn btn-nav" title="次のレビュー (n)">次へ &rarr;</button>
+    <button id="next-incomplete-btn" class="btn btn-nav" title="次の未完了へ (m)">次の未完了へ</button>
+  </div>
+  <div class="topbar-right">
+    <select id="filter-select" title="表示フィルタ">
+      <option value="all">すべて</option>
+      <option value="needs_attention" selected>要対応（未完了・要再検証）</option>
+      <option value="unreviewed">未検証のみ</option>
+      <option value="partial">一部のみ検証済み</option>
+      <option value="stale">要再検証</option>
+      <option value="warning">warningあり</option>
+      <option value="needs_review">needs_review</option>
+      <option value="green">green sample</option>
+    </select>
+    <input id="reviewer-input" class="reviewer-input" placeholder="検証者名" />
+    <span class="kbd-hint"><kbd>1</kbd>OK <kbd>2</kbd>要修正 <kbd>3</kbd>保留 <kbd>n</kbd>次へ <kbd>m</kbd>次の未完了へ</span>
+  </div>
+</header>
+
+<section id="progress-panel" class="progress-panel" aria-label="レビューの進捗">
+  <div class="progress-heading">
+    <strong id="progress-remaining">残り -- 件</strong>
+    <span id="progress-today">今日はまだ 0 件</span>
+  </div>
+  <label id="progress-summary" for="progress-bar">-- / -- 完了</label>
+  <progress id="progress-bar" max="100" value="0"></progress>
+  <div class="chip-row">
+    <button id="progress-stale" class="btn chip chip-stale" data-progress-filter="stale">要再検証 --</button>
+    <button id="progress-partial" class="btn chip chip-partial" data-progress-filter="partial">一部 --</button>
+    <button id="progress-unreviewed" class="btn chip" data-progress-filter="unreviewed">未着手 --</button>
+  </div>
+  <p id="progress-tasks"></p>
+  <div id="completion-status" class="completion-status hidden" role="status" aria-live="polite"></div>
+</section>
+
+<div class="container">
+  <div id="empty-state" class="empty-state hidden">
+    ワークリストが空です。<code>cochrane-bench build-gold</code> を実行してからリロードしてください。
+  </div>
+
+  <div id="review-root" class="hidden">
+    <div class="section review-header">
+      <div class="review-title-row">
+        <h2 id="review-title">-</h2>
+        <a id="source-link" href="#" target="_blank" rel="noopener" class="btn btn-outline">
+          PMCで原文を開く &#8599;
+        </a>
+      </div>
+      <div class="review-meta" id="review-meta"></div>
+      <div class="chip-row" id="chip-row"></div>
+    </div>
+
+    <main class="panes">
+      <section class="pane source-pane">
+        <div class="section">
+          <h2>原文（抽出テキスト）</h2>
+
+          <h3>Objectives</h3>
+          <p id="src-objectives" class="prose"></p>
+
+          <h3>Eligibility（抽出済み・原文由来）</h3>
+          <dl id="src-eligibility" class="prose-dl"></dl>
+
+          <h3>Search methods（本文）</h3>
+          <p id="src-search-methods" class="prose"></p>
+
+          <h3>Included studies（生の引用）</h3>
+          <div id="src-included-studies" class="scroll-box"></div>
+
+          <h3>Excluded studies（生の引用）</h3>
+          <div id="src-excluded-studies" class="scroll-box"></div>
+        </div>
+      </section>
+
+      <section class="pane gold-pane">
+        <div class="section task-card" data-task="task1">
+          <div class="task-card-header">
+            <h2>Task 1 &mdash; Protocol（適格基準・検索式）</h2>
+            <span class="verdict-chip none" data-role="chip">未検証</span>
+          </div>
+          <div class="task-body" data-role="body"></div>
+          <div class="verdict-row">
+            <div class="decision-buttons">
+              <button class="btn btn-ok" data-status="ok">OK</button>
+              <button class="btn btn-fix" data-status="needs_fix">要修正</button>
+              <button class="btn btn-unsure" data-status="unsure">保留</button>
+            </div>
+            <textarea class="note" data-role="note" placeholder="メモ（任意）"></textarea>
+            <div class="orphan-actions hidden" data-role="orphan-actions">
+              <button class="btn btn-outline btn-small btn-delete-verdict" data-role="delete-verdict">
+                この判定を削除（goldが存在しない孤児判定のみ）
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section task-card" data-task="task2">
+          <div class="task-card-header">
+            <h2>Task 2 &mdash; Search &amp; Screening（採用・除外PMID）</h2>
+            <span class="verdict-chip none" data-role="chip">未検証</span>
+          </div>
+          <div class="task-body" data-role="body"></div>
+          <div class="verdict-row">
+            <div class="decision-buttons">
+              <button class="btn btn-ok" data-status="ok">OK</button>
+              <button class="btn btn-fix" data-status="needs_fix">要修正</button>
+              <button class="btn btn-unsure" data-status="unsure">保留</button>
+            </div>
+            <textarea class="note" data-role="note" placeholder="メモ（任意）"></textarea>
+            <div class="orphan-actions hidden" data-role="orphan-actions">
+              <button class="btn btn-outline btn-small btn-delete-verdict" data-role="delete-verdict">
+                この判定を削除（goldが存在しない孤児判定のみ）
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section task-card" data-task="task3">
+          <div class="task-card-header">
+            <h2>Task 3 &mdash; Data Extraction（抽出シート・値）</h2>
+            <span class="verdict-chip none" data-role="chip">未検証</span>
+          </div>
+          <div class="task-body" data-role="body"></div>
+          <div class="verdict-row">
+            <div class="decision-buttons">
+              <button class="btn btn-ok" data-status="ok">OK</button>
+              <button class="btn btn-fix" data-status="needs_fix">要修正</button>
+              <button class="btn btn-unsure" data-status="unsure">保留</button>
+            </div>
+            <textarea class="note" data-role="note" placeholder="メモ（任意）"></textarea>
+            <div class="orphan-actions hidden" data-role="orphan-actions">
+              <button class="btn btn-outline btn-small btn-delete-verdict" data-role="delete-verdict">
+                この判定を削除（goldが存在しない孤児判定のみ）
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="save-status" class="status-message status-toast hidden"></div>
+
+<script src="/static/app.js"></script>

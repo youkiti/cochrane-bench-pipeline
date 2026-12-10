@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cochrane-bench"
+version = "0.1.0"
+description = "Evaluation benchmark for systematic-review automation, sourced from Cochrane reviews in PubMed Central."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "youkiti" }]
+dependencies = [
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    # HTML-tolerant parsing for Cochrane "Supplementary Material" exports
+    # (2024+ reviews externalize Characteristics-of-studies tables and search
+    # strategies there instead of the JATS XML body -- see cochrane_supplementary_html.py).
+    "lxml>=5.0.0",
+]
+
+[project.optional-dependencies]
+# Task 1/3 text-similarity scoring. Optional so the core pipeline stays lean.
+eval = ["rouge-score>=0.1.2"]
+# Semantic (embedding-based) similarity as an alternative to the built-in
+# dependency-free ROUGE-L (see metrics.embedding_similarity). Heavy (torch), so
+# strictly opt-in.
+embed = ["sentence-transformers>=2.2.0"]
+# Task B local gold-validation web app (review_app/ + `cochrane-bench
+# review-ui`). Opt-in, like `eval`/`embed`: the core CLI never imports fastapi
+# or uvicorn at module load time. Binds 127.0.0.1 only -- see review_app/app.py.
+review = ["fastapi>=0.110.0", "uvicorn>=0.29.0"]
+# Development / test tooling. httpx is FastAPI TestClient's transport.
+dev = ["pytest>=7.4.0", "httpx>=0.27.0"]
+
+[project.scripts]
+cochrane-bench = "cochrane_bench.cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

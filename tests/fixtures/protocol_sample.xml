@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article article-type="research-article">
+  <front>
+    <article-meta>
+      <article-id pub-id-type="pmcid">PMC10000001</article-id>
+      <article-categories>
+        <subj-group subj-group-type="heading">
+          <subject>Protocol</subject>
+        </subj-group>
+      </article-categories>
+      <title-group>
+        <article-title>Vitamin D for preventing falls (Protocol)</article-title>
+      </title-group>
+      <pub-date><year>2024</year></pub-date>
+    </article-meta>
+  </front>
+  <body>
+    <sec>
+      <title>Objectives</title>
+      <p>To assess vitamin D for preventing falls.</p>
+    </sec>
+    <sec>
+      <title>Criteria for considering studies for this review</title>
+      <sec>
+        <title>Types of studies</title>
+        <p>RCTs and quasi-RCTs.</p>
+      </sec>
+      <sec>
+        <title>Types of participants</title>
+        <p>Community-dwelling older adults.</p>
+      </sec>
+    </sec>
+    <sec sec-type="appendix">
+      <title>Appendix 1. Search strategy</title>
+      <p><bold>MEDLINE</bold></p>
+      <p>1. vitamin D.mp.</p>
+      <p>2. falls.mp.</p>
+      <p><bold>Embase</bold></p>
+      <p>#1 exp Vitamin D/</p>
+      <p>#2 accidental fall/</p>
+    </sec>
+  </body>
+</article>

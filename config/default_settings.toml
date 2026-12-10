@@ -1,0 +1,14 @@
+# Default, non-secret settings for the corpus build. Secrets live in .env.
+[corpus]
+journal = "Cochrane Database Syst Rev"
+date_start = "2016/01/01"
+date_end = "2026/12/31"
+# ESearch candidate filter (NC included). Use "cc by license" for the BY-only shortcut.
+candidate_filter = "open access"
+# Tiers to build. Final routing is decided by the oa.fcgi license string, not this list.
+tiers = ["cc-by", "cc-by-nc"]
+
+[eutils]
+efetch_batch_size = 200
+# 0.34 s ~= 3 req/s (no key). With an API key you may drop to 0.1 (~10 req/s).
+api_delay = 0.34

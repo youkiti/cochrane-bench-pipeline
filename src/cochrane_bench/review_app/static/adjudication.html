@@ -1,0 +1,125 @@
+<meta charset="utf-8" />
+<title>Cochrane-bench PMID判定</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="/static/style.css" />
+
+<header class="topbar">
+  <div class="topbar-left">
+    <h1>PMID判定 <span id="tier-badge" class="chip chip-green-sample"></span></h1>
+    <a href="/" class="btn btn-outline">Gold検証 &rarr;</a>
+  </div>
+  <div class="topbar-center">
+    <button id="prev-btn" class="btn btn-nav" title="前のstudy (p)">&larr; 前へ</button>
+    <select id="study-select"></select>
+    <button id="next-btn" class="btn btn-nav" title="次のstudy (n)">次へ &rarr;</button>
+  </div>
+  <div class="topbar-right">
+    <select id="filter-select" title="表示フィルタ">
+      <option value="todo">未判定（優先順）</option>
+      <option value="candidates">候補あり・未判定</option>
+      <option value="pending">候補ゼロ (pending)</option>
+      <option value="adjudicated">判定済み</option>
+      <option value="closed">closed（study終端判定済み）</option>
+      <option value="all">すべて</option>
+    </select>
+    <input id="reviewer-input" class="reviewer-input" placeholder="判定者名（必須）" />
+    <span id="progress">--</span>
+    <span class="kbd-hint">
+      <kbd>1</kbd>同一報告 <kbd>2</kbd>別報告 <kbd>3</kbd>棄却/閉じる <kbd>j</kbd>/<kbd>k</kbd>候補 <kbd>n</kbd>/<kbd>p</kbd>study
+    </span>
+  </div>
+</header>
+
+<div class="container">
+  <div id="empty-state" class="empty-state hidden">
+    ワークリストが空です。<code>cochrane-bench build-task2-study-worklist</code> と
+    <code>cochrane-bench process-study-worklist</code> を実行してからリロードしてください。
+  </div>
+
+  <div id="study-root" class="hidden">
+    <div class="section review-header">
+      <div class="review-title-row">
+        <h2 id="study-title">-</h2>
+        <a id="source-link" href="#" target="_blank" rel="noopener" class="btn btn-outline">
+          PMCでレビュー原文を開く &#8599;
+        </a>
+      </div>
+      <div class="review-meta" id="study-meta"></div>
+      <div class="chip-row" id="chip-row"></div>
+      <div id="exclusion-reason" class="prose hidden"></div>
+      <div id="ledger-block" class="hidden">
+        <h3>確定済みPMID（ledger）</h3>
+        <div id="ledger-table"></div>
+      </div>
+      <div id="rejection-block" class="hidden">
+        <h3>棄却済み候補PMID</h3>
+        <div id="rejection-table"></div>
+      </div>
+      <div id="closure-block" class="hidden">
+        <h3>study終端判定（closure）</h3>
+        <div id="closure-detail"></div>
+      </div>
+    </div>
+
+    <main class="panes">
+      <section class="pane">
+        <div class="section">
+          <h2>Cochrane側 references（凍結スナップショット）</h2>
+          <div id="refs-list"></div>
+        </div>
+      </section>
+
+      <section class="pane">
+        <div class="section">
+          <h2>候補PMID（機械提示・要判定）</h2>
+          <div id="candidates-list"></div>
+        </div>
+        <div class="section">
+          <h2>PMID手動確認（pending用 / 追加確認）</h2>
+          <p class="prose manual-help">
+            PubMed検索リンク（各referenceカード内）で見つけたPMIDを貼り付けて「取得して比較」。
+            キャッシュ優先、なければNCBIから1件EFetchします（.envのPUBMED_EMAILが必要）。
+          </p>
+          <div class="manual-row">
+            <input id="manual-pmid" class="reviewer-input" placeholder="PMID (数字のみ)" />
+            <button id="manual-check-btn" class="btn btn-nav">取得して比較</button>
+          </div>
+          <div id="manual-status" class="status-message hidden"></div>
+          <div id="manual-preview"></div>
+        </div>
+        <div class="section" id="close-study-section">
+          <h2>この study を閉じる</h2>
+          <p class="prose manual-help">
+            既知の候補を検討し尽くし、これ以上PMIDが見つかる見込みがない（または判定できない）ときに、
+            study そのものを終端判定として閉じます。閉じている間は候補PMIDへの新しい確定・棄却はできません。
+          </p>
+          <label class="close-field-label" for="close-reason">終端理由</label>
+          <select id="close-reason">
+            <option value="no_verified_pmid">PMID確認不能（人手判定）</option>
+            <option value="ambiguous">ambiguous（曖昧）</option>
+            <option value="insufficient_metadata">メタデータ不足</option>
+          </select>
+          <div class="close-field-label">検索申告（何を探したか。任意）</div>
+          <div id="close-attestation-checks" class="close-attestation-checks">
+            <label><input type="checkbox" value="PubMedタイトル句" /> PubMedタイトル句</label>
+            <label><input type="checkbox" value="著者+誌名" /> 著者+誌名</label>
+            <label><input type="checkbox" value="登録番号" /> 登録番号</label>
+            <label><input type="checkbox" value="Crossref・OpenAlex" /> Crossref・OpenAlex</label>
+          </div>
+          <input id="close-attestation-freeform" class="reviewer-input" placeholder="その他の検索申告（自由記述、任意）" />
+          <textarea id="close-rationale" class="note" placeholder="根拠（任意）"></textarea>
+          <button id="close-study-btn" class="btn btn-outline">この study を閉じる</button>
+        </div>
+        <!-- Outside #close-study-section on purpose: renderStudy() hides
+             that whole section once the study is closed, but the success
+             message from closing it must still be visible after that
+             happens (showCloseStatus() runs AFTER refreshAfterVerdict(),
+             i.e. after `closed` has already flipped true). -->
+        <div id="close-status" class="status-message hidden"></div>
+        <div id="save-status" class="status-message hidden"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="/static/adjudication.js?v=20260929b"></script>

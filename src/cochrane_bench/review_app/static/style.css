@@ -1,0 +1,838 @@
+/**
+ * style.css - Cochrane-bench gold-review app
+ * Design tokens lifted from tiab-review-plugin (see docs/HANDOFF.md, section
+ * "タスクB") so the tonmanari matches. Judgement semantics differ from tiab
+ * (include/maybe/exclude -> ok/needs_fix/unsure) but the color mapping is the
+ * same family: OK=green, 要修正=red, 保留=yellow.
+ */
+
+:root {
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --fg: #333;
+    --bg: #f5f5f5;
+    --card-bg: #fff;
+    --card-radius: 8px;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --muted: #666;
+
+    --ok: #34a853;
+    --ok-hover: #2d9249;
+    --ok-chip-bg: #c8e6c9;
+    --ok-chip-fg: #1e7e34;
+
+    --unsure: #fbbc04;
+    --unsure-hover: #e5ab00;
+    --unsure-chip-bg: #fff9c4;
+    --unsure-chip-fg: #f57f17;
+
+    --fix: #ea4335;
+    --fix-hover: #d33426;
+    --fix-chip-bg: #ffcdd2;
+    --fix-chip-fg: #c62828;
+
+    --info: #1a73e8;
+    --info-bg: #e8f0fe;
+    --success-bg: #e6f4ea;
+    --success-fg: #1e7e34;
+    --error-bg: #fce8e6;
+    --error-fg: #c62828;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--fg);
+    background: var(--bg);
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------------- topbar */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    padding: 10px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-wrap: wrap;
+}
+
+.topbar h1 {
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar-left,
+.topbar-center,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.topbar-center {
+    flex: 1;
+    justify-content: center;
+    min-width: 220px;
+}
+
+.progress-panel {
+    margin: 16px 16px 0;
+    padding: 16px;
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    display: grid;
+    gap: 8px;
+    color: var(--muted);
+}
+.progress-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+#progress-remaining {
+    font-size: 26px;
+    color: var(--fg);
+}
+#progress-today,
+.all-complete #progress-remaining {
+    color: var(--ok-chip-fg);
+}
+#progress-bar {
+    width: 100%;
+    height: 14px;
+    appearance: none;
+    border: none;
+    border-radius: 7px;
+    overflow: hidden;
+    background: #e8eaed;
+}
+#progress-bar::-webkit-progress-bar {
+    background: #e8eaed;
+}
+#progress-bar::-webkit-progress-value {
+    background: var(--ok);
+}
+#progress-bar::-moz-progress-bar {
+    background: var(--ok);
+}
+.completion-status {
+    color: var(--success-fg);
+    overflow-wrap: anywhere;
+}
+.completion-status.milestone {
+    background: var(--success-bg);
+    border-radius: var(--card-radius);
+    padding: 8px;
+    font-weight: 600;
+}
+.gold-topbar > div {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+}
+.gold-topbar .topbar-center {
+    flex: 1 1 700px;
+    flex-wrap: nowrap;
+}
+.gold-topbar #worklist-select {
+    flex: 1 1 420px;
+    width: 0;
+    min-width: 0;
+    max-width: min(420px, 100%);
+}
+.gold-topbar .btn-nav {
+    flex-shrink: 0;
+}
+.gold-topbar .kbd-hint {
+    overflow-wrap: anywhere;
+}
+.gold-topbar h1 {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+    .gold-topbar .topbar-center {
+        flex-basis: 100%;
+        flex-wrap: wrap;
+    }
+    .gold-topbar #worklist-select {
+        order: -1;
+        flex-basis: 100%;
+        width: 100%;
+    }
+}
+
+#worklist-select {
+    max-width: 420px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-family: var(--font);
+    font-size: 13px;
+}
+
+/* ---------------------------------------------------------------- layout */
+.container {
+    max-width: 100%;
+    padding: 16px;
+}
+
+.review-header {
+    margin-bottom: 16px;
+}
+
+.review-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.review-title-row h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.review-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.panes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .panes {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pane {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* ---------------------------------------------------------------- cards */
+.section {
+    background: var(--card-bg);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 16px;
+}
+
+.section h2 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.section h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 12px 0 4px;
+}
+
+.section h3:first-of-type {
+    margin-top: 0;
+}
+
+.prose {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 13px;
+}
+
+.prose-dl dt {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.prose-dl dd {
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.empty-note {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* scrollable containers for long content (search strategies, tables) */
+.scroll-box {
+    max-height: 260px;
+    overflow-y: auto;
+    overflow-x: auto;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 8px;
+    margin-top: 4px;
+}
+
+/* Task 3's Characteristics table grows with its rows instead of sitting in
+   the shared 260px window; long tables were cut off. Horizontal scrolling
+   stays for wide extraction schemas. */
+.task-card[data-task="task3"] .scroll-box {
+    max-height: none;
+}
+
+.strategy-lines {
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+}
+
+table.characteristics-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 12px;
+}
+
+table.characteristics-table th,
+table.characteristics-table td {
+    border: 1px solid #e0e0e0;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-width: 260px;
+}
+
+table.characteristics-table th {
+    background: #f8f9fa;
+    position: sticky;
+    top: 0;
+}
+
+details.pmid-list summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--info);
+    margin-bottom: 4px;
+}
+
+.pmid-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.pmid-chip {
+    background: var(--info-bg);
+    color: var(--info);
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-family: Consolas, monospace;
+}
+
+/* ---------------------------------------------------------------- chips */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.chip-warning {
+    background: var(--fix-chip-bg);
+    color: var(--fix-chip-fg);
+}
+
+.chip-needs-review {
+    background: var(--unsure-chip-bg);
+    color: var(--unsure-chip-fg);
+}
+
+.chip-reviewed {
+    background: var(--ok-chip-bg);
+    color: var(--ok-chip-fg);
+}
+
+.chip-partial {
+    background: var(--unsure-chip-bg);
+    color: var(--unsure-chip-fg);
+}
+
+.chip-stale {
+    background: var(--fix-chip-bg);
+    color: var(--fix-chip-fg);
+}
+
+.chip-green-sample {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.verdict-chip.ok {
+    background: var(--ok-chip-bg);
+    color: var(--ok-chip-fg);
+}
+
+.verdict-chip.needs_fix {
+    background: var(--fix-chip-bg);
+    color: var(--fix-chip-fg);
+}
+
+.verdict-chip.unsure {
+    background: var(--unsure-chip-bg);
+    color: var(--unsure-chip-fg);
+}
+
+.verdict-chip.none {
+    background: #e0e0e0;
+    color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- task cards */
+.task-card {
+    border: 2px solid transparent;
+    transition: border-color 0.15s ease;
+}
+
+.task-card.active-focus {
+    border-color: var(--info);
+}
+
+.task-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.task-card-header .verdict-chip {
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.task-body {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.verdict-row {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.decision-buttons {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.decision-buttons .btn {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 13px;
+}
+
+.btn {
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: var(--font);
+}
+
+.btn-ok {
+    background: var(--ok);
+    color: #fff;
+}
+
+.btn-ok:hover {
+    background: var(--ok-hover);
+}
+
+.btn-fix {
+    background: var(--fix);
+    color: #fff;
+}
+
+.btn-fix:hover {
+    background: var(--fix-hover);
+}
+
+.btn-unsure {
+    background: var(--unsure);
+    color: #333;
+}
+
+.btn-unsure:hover {
+    background: var(--unsure-hover);
+}
+
+.decision-buttons .btn.active {
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #ddd;
+    color: var(--muted);
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.btn-outline:hover {
+    background: var(--bg);
+    border-color: #bbb;
+    color: var(--fg);
+}
+
+.btn-nav {
+    background: #f1f3f4;
+    color: var(--fg);
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.btn-nav:hover {
+    background: #e8eaed;
+}
+
+.btn-small {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+textarea.note {
+    width: 100%;
+    min-height: 44px;
+    resize: vertical;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px;
+    font-family: var(--font);
+    font-size: 12px;
+}
+
+textarea.note:focus,
+.btn:focus-visible {
+    outline: 2px solid var(--info);
+    outline-offset: 1px;
+}
+
+/* The orphaned-verdict delete escape hatch (DELETE /api/verdict/{pmcid}/
+   {task}) -- hidden by default, shown by updateTaskCardUI() only when this
+   task's own stale reason is "orphaned". Reuses the existing --error-fg/
+   --error-bg tokens (see .status-message.error above) rather than
+   introducing a new color, since this is also a "needs attention"
+   affordance -- just a destructive one instead of an informational one. */
+.orphan-actions {
+    margin-top: 8px;
+}
+
+.btn-delete-verdict {
+    color: var(--error-fg);
+    border-color: var(--fix-chip-bg);
+}
+
+.btn-delete-verdict:hover {
+    background: var(--error-bg);
+    border-color: var(--fix);
+    color: var(--fix);
+}
+
+/* ---------------------------------------------------------------- status */
+.status-message {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    display: inline-block;
+}
+
+.status-message.success {
+    background: var(--success-bg);
+    color: var(--success-fg);
+}
+
+.status-message.error {
+    background: var(--error-bg);
+    color: var(--error-fg);
+}
+
+/* Gold-validation page (index.html) only -- #save-status there is now a
+   fixed-position toast rather than a block sitting at the bottom of the
+   right pane, which scrolled out of view. .status-message itself (shared
+   with #manual-status/#close-status/#save-status on adjudication.html) is
+   left untouched; this class only ever appears alongside it, never
+   replaces it. z-index sits above .topbar's (10) so the toast is never
+   covered. Clickable (see app.js's showStatus) to dismiss an error early. */
+.status-toast {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 20;
+    max-width: 360px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+.kbd-hint {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.kbd-hint kbd {
+    background: #f1f3f4;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: Consolas, monospace;
+}
+
+.loading,
+.empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 40px;
+}
+
+/* ---------------------------------------------------- worklist filter bar */
+#filter-select {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-family: var(--font);
+    font-size: 12px;
+}
+
+.reviewer-input {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-family: var(--font);
+    font-size: 12px;
+    width: 130px;
+}
+
+.reviewer-input:focus {
+    outline: 2px solid var(--info);
+    outline-offset: 1px;
+}
+
+/* --------------------------------------------- adjudication: references */
+.ref-card {
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #fafafa;
+}
+
+.ref-card-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+}
+
+.ref-biblio {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    word-break: break-word;
+}
+
+.ref-links {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.ref-group-head {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 12px 0 4px;
+}
+
+/* --------------------------------------------- adjudication: candidates */
+.candidate-card {
+    border: 2px solid #eee;
+    border-radius: var(--card-radius);
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #fff;
+    transition: border-color 0.15s ease;
+}
+
+.candidate-card.active-focus {
+    border-color: var(--info);
+}
+
+.candidate-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.pmid-link {
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--info);
+    text-decoration: none;
+}
+
+.pmid-link:hover {
+    text-decoration: underline;
+}
+
+.candidate-card textarea.note {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+/* Field-by-field comparison table. Row colors keyed to the server-computed
+   match flags: match=green, close=amber, diff=red, missing=gray. */
+table.compare-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 12px;
+    table-layout: fixed;
+}
+
+table.compare-table th,
+table.compare-table td {
+    border: 1px solid #e0e0e0;
+    padding: 5px 8px;
+    text-align: left;
+    vertical-align: top;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+table.compare-table thead th {
+    background: #f8f9fa;
+}
+
+table.compare-table tbody th {
+    width: 72px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #fafafa;
+}
+
+tr.cmp-match td {
+    background: var(--success-bg);
+}
+
+tr.cmp-close td {
+    background: var(--unsure-chip-bg);
+}
+
+tr.cmp-diff td {
+    background: var(--error-bg);
+}
+
+tr.cmp-missing td {
+    background: #f5f5f5;
+    color: var(--muted);
+}
+
+.manual-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.manual-row .reviewer-input {
+    width: 160px;
+}
+
+.manual-help {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ----------------------------------------- adjudication: study closure */
+#close-study-section select,
+#close-study-section .reviewer-input,
+#close-study-section textarea.note {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    margin-bottom: 10px;
+}
+
+.close-field-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.close-attestation-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.close-attestation-checks label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
