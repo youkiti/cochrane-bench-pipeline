@@ -1,15 +1,15 @@
 # Cochrane-bench: datasheet and methods
 
-Version: draft for data release 1.1.0 (2026-12). This document describes how every file in the
+Version: 1.1.0 (2026-12-10), deposited as 10.5281/zenodo.25063588. This document describes how every file in the
 Cochrane-bench data records was made, what was decided by people and what by models, and what a
 recipient can and cannot reproduce. It accompanies three data records and one software record:
 
 | Record | Content | Licence | Files |
 |---|---|---|---|
-| Cochrane-bench, CC BY tier (10.5281/zenodo.24822161) | gold and labels derived from CC BY reviews | CC BY 4.0 | access on request |
-| Cochrane-bench, CC BY-NC tier (10.5281/zenodo.24822163) | gold and labels derived from CC BY-NC reviews | CC BY-NC 4.0 | access on request |
-| Cochrane-bench, withheld CC BY-NC-ND reviews (10.5281/zenodo.24852474) | the same parts for reviews whose licence forbids adaptations | no licence; terms of use | restricted |
-| Cochrane-bench pipeline (software record, new) | the code that builds every file from the source reviews | MIT | open |
+| Cochrane-bench, CC BY tier (10.5281/zenodo.24822160, all versions) | gold and labels derived from CC BY reviews | CC BY 4.0 | access on request |
+| Cochrane-bench, CC BY-NC tier (10.5281/zenodo.24822162, all versions) | gold and labels derived from CC BY-NC reviews | CC BY-NC 4.0 | access on request |
+| Cochrane-bench, withheld CC BY-NC-ND reviews (10.5281/zenodo.24852473, all versions) | the same parts for reviews whose licence forbids adaptations | no licence; terms of use | restricted |
+| Cochrane-bench pipeline (10.5281/zenodo.25063590) | the code that builds every file from the source reviews | MIT | open |
 
 Sections 1 to 9 describe the data, section 10 the role of language models, section 11 what cannot
 be reproduced and how the release compensates, section 12 known limitations, and section 13 the

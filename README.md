@@ -3,10 +3,14 @@
 Code that builds the Cochrane-bench data records: a benchmark for systematic-review automation
 derived from Cochrane reviews in the PubMed Central open-access subset.
 
-- Methods and datasheet: `docs/METHODS.md` (also deposited as its own record).
+- Methods and datasheet: `docs/METHODS.md` (also deposited as its own record,
+  10.5281/zenodo.25063588).
+- Code: this snapshot is deposited as 10.5281/zenodo.25063590 (version 1.1.0).
 - Decision log: `docs/DECISION_LOG.md`.
-- Data: three Zenodo records (CC BY 10.5281/zenodo.24822161, CC BY-NC 10.5281/zenodo.24822163,
-  restricted CC BY-NC-ND 10.5281/zenodo.24852474). Files are released on request.
+- Data: three Zenodo records, cited by their concept DOIs, which cover all versions (version
+  1.1.0 in parentheses): CC BY 10.5281/zenodo.24822160 (10.5281/zenodo.25063591), CC BY-NC
+  10.5281/zenodo.24822162 (10.5281/zenodo.25063592), restricted CC BY-NC-ND
+  10.5281/zenodo.24852473 (10.5281/zenodo.25063593). Files are released on request.
 
 This repository is a single-commit snapshot of the maintainers' working repository. Its history
 is not published because it contains text from the source reviews.
